@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crochet Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Nunito:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    .font-heading {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .font-body {
+      font-family: 'Nunito', sans-serif;
+    }
+    .yarn-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5c-1.5 0-2.5 1-2.5 2.5s1 2.5 2.5 2.5 2.5-1 2.5-2.5S31.5 5 30 5zm0 10c-1.5 0-2.5 1-2.5 2.5s1 2.5 2.5 2.5 2.5-1 2.5-2.5-1-2.5-2.5-2.5zm0 10c-1.5 0-2.5 1-2.5 2.5s1 2.5 2.5 2.5 2.5-1 2.5-2.5-1-2.5-2.5-2.5z' fill='%23E8B4B8' fill-opacity='0.15'/%3E%3C/svg%3E");
+    }
+    .product-card {
+      transition: all 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    .crochet-icon {
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .stitch-border {
+      border-image: repeating-linear-gradient(90deg, #E8B4B8, #E8B4B8 10px, transparent 10px, transparent 20px) 1;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app-wrapper" class="h-full w-full overflow-auto"><!-- Navigation -->
+   <nav id="navbar" class="sticky top-0 z-50 backdrop-blur-md border-b" style="background: rgba(255,250,250,0.95); border-color: #F5D6D8;">
+    <div class="max-w-6xl mx-auto px-6 py-4">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <svg class="w-10 h-10 crochet-icon" viewbox="0 0 50 50" fill="none"><circle cx="25" cy="25" r="20" stroke="#D4A5A5" stroke-width="3" fill="#FFF5F5" /> <path d="M15 25c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10" stroke="#E8B4B8" stroke-width="2.5" stroke-linecap="round" /> <circle cx="25" cy="25" r="5" fill="#D4A5A5" /> <path d="M25 20v-8M30 22l6-4M30 28l6 4M25 30v8M20 28l-6 4M20 22l-6-4" stroke="#E8B4B8" stroke-width="1.5" stroke-linecap="round" />
+       </svg><span id="nav-shop-name" class="font-heading text-2xl font-semibold" style="color: #8B6B6B;">Cozy Stitches</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8"><a href="#products" class="font-medium transition-colors hover:opacity-70" style="color: #8B6B6B;">Shop</a> <a href="#about" class="font-medium transition-colors hover:opacity-70" style="color: #8B6B6B;">About</a> <a href="#contact" class="font-medium transition-colors hover:opacity-70" style="color: #8B6B6B;">Contact</a> <button id="cart-btn" class="relative p-2 rounded-full transition-colors" style="background: #FFF0F0;">
+        <svg class="w-6 h-6" fill="none" stroke="#D4A5A5" stroke-width="2" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg><span class="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs flex items-center justify-center" style="background: #D4A5A5;">0</span> </button>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="hero" class="relative yarn-pattern" style="background: linear-gradient(135deg, #FFFAFA 0%, #FFF5F5 50%, #FFEFEF 100%);">
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-32">
+     <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6"><span id="hero-tagline" class="inline-block px-4 py-2 rounded-full text-sm font-medium" style="background: #FFE4E6; color: #9B7B7B;">✨ Handmade with Love</span>
+       <h1 id="hero-title" class="font-heading text-5xl md:text-6xl font-bold leading-tight" style="color: #6B5050;">Beautiful Crochet Creations for Your Home</h1>
+       <p id="hero-subtitle" class="text-lg leading-relaxed" style="color: #8B7B7B;">Discover unique, handcrafted crochet pieces made with premium yarns and endless love. Each stitch tells a story.</p>
+       <div class="flex flex-wrap gap-4 pt-4"><a href="#products" class="px-8 py-4 rounded-full font-semibold text-white transition-all hover:shadow-lg hover:scale-105" style="background: linear-gradient(135deg, #D4A5A5, #E8B4B8);"> Shop Collection </a> <a href="#about" class="px-8 py-4 rounded-full font-semibold border-2 transition-all hover:shadow-md" style="border-color: #D4A5A5; color: #D4A5A5;"> Our Story </a>
+       </div>
+      </div>
+      <div class="relative">
+       <div class="absolute inset-0 rounded-3xl transform rotate-3" style="background: linear-gradient(135deg, #FFE4E6, #FFF0F0);"></div>
+       <div class="relative rounded-3xl p-8 shadow-xl" style="background: white;">
+        <svg viewbox="0 0 300 300" class="w-full h-auto"><!-- Yarn Ball --> <defs>
+          <lineargradient id="yarnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#F5D6D8" />
+           <stop offset="100%" style="stop-color:#E8B4B8" />
+          </lineargradient>
+         </defs> <circle cx="150" cy="150" r="100" fill="url(#yarnGrad)" /> <ellipse cx="150" cy="150" rx="80" ry="30" fill="none" stroke="#D4A5A5" stroke-width="3" transform="rotate(-20 150 150)" /> <ellipse cx="150" cy="150" rx="70" ry="25" fill="none" stroke="#C99999" stroke-width="2" transform="rotate(30 150 150)" /> <ellipse cx="150" cy="150" rx="60" ry="20" fill="none" stroke="#D4A5A5" stroke-width="2" transform="rotate(-50 150 150)" /> <ellipse cx="150" cy="150" rx="50" ry="18" fill="none" stroke="#C99999" stroke-width="2" transform="rotate(70 150 150)" /> <!-- Crochet Hook --> <path d="M220 80 Q260 60 280 90 Q290 110 270 120 L180 180" stroke="#9B8080" stroke-width="6" fill="none" stroke-linecap="round" /> <circle cx="275" cy="95" r="12" fill="#D4A5A5" /> <!-- Yarn Trail --> <path d="M200 200 Q230 230 210 260 Q190 290 220 300" stroke="#E8B4B8" stroke-width="4" fill="none" stroke-linecap="round" /> <!-- Decorative elements --> <circle cx="80" cy="80" r="8" fill="#FFE4E6" /> <circle cx="250" cy="220" r="6" fill="#FFE4E6" /> <circle cx="60" cy="200" r="5" fill="#F5D6D8" />
+        </svg>
+       </div>
+      </div>
+     </div>
+    </div><!-- Decorative wave -->
+    <div class="absolute bottom-0 left-0 right-0">
+     <svg viewbox="0 0 1440 100" fill="none" preserveaspectratio="none" class="w-full h-16"><path d="M0 50 Q360 0 720 50 Q1080 100 1440 50 L1440 100 L0 100 Z" fill="white" />
+     </svg>
+    </div>
+   </section><!-- Features -->
+   <section class="py-16" style="background: white;">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="grid md:grid-cols-3 gap-8">
+      <div class="text-center p-6 rounded-2xl transition-all hover:shadow-lg" style="background: #FFFAFA;">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: #FFE4E6;">
+        <svg class="w-8 h-8" fill="none" stroke="#D4A5A5" stroke-width="2" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+       </div>
+       <h3 class="font-heading text-xl font-semibold mb-2" style="color: #6B5050;">Made with Love</h3>
+       <p style="color: #8B7B7B;">Every piece is handcrafted with care and attention to detail</p>
+      </div>
+      <div class="text-center p-6 rounded-2xl transition-all hover:shadow-lg" style="background: #FFFAFA;">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: #FFE4E6;">
+        <svg class="w-8 h-8" fill="none" stroke="#D4A5A5" stroke-width="2" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+       </div>
+       <h3 class="font-heading text-xl font-semibold mb-2" style="color: #6B5050;">Premium Quality</h3>
+       <p style="color: #8B7B7B;">We use only the finest yarns and materials</p>
+      </div>
+      <div class="text-center p-6 rounded-2xl transition-all hover:shadow-lg" style="background: #FFFAFA;">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: #FFE4E6;">
+        <svg class="w-8 h-8" fill="none" stroke="#D4A5A5" stroke-width="2" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+        </svg>
+       </div>
+       <h3 class="font-heading text-xl font-semibold mb-2" style="color: #6B5050;">Gift Ready</h3>
+       <p style="color: #8B7B7B;">Beautifully packaged and ready to gift</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Products Section -->
+   <section id="products" class="py-20" style="background: linear-gradient(180deg, white 0%, #FFFAFA 100%);">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background: #FFE4E6; color: #9B7B7B;">🧶 Our Collection</span>
+      <h2 class="font-heading text-4xl md:text-5xl font-bold mb-4" style="color: #6B5050;">Featured Products</h2>
+      <p class="max-w-2xl mx-auto" style="color: #8B7B7B;">Explore our handpicked selection of cozy crochet creations</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8"><!-- Product 1 -->
+      <div class="product-card rounded-3xl overflow-hidden shadow-lg" style="background: white;">
+       <div class="relative h-56 flex items-center justify-center" style="background: linear-gradient(135deg, #FFF5F5, #FFE4E6);">
+        <svg viewbox="0 0 100 100" class="w-32 h-32"><rect x="20" y="30" width="60" height="50" rx="5" fill="#F5D6D8" stroke="#D4A5A5" stroke-width="2" /> <path d="M25 35 Q50 20 75 35" fill="none" stroke="#D4A5A5" stroke-width="2" /> <circle cx="35" cy="50" r="5" fill="#E8B4B8" /> <circle cx="50" cy="50" r="5" fill="#E8B4B8" /> <circle cx="65" cy="50" r="5" fill="#E8B4B8" /> <path d="M30 65 h40" stroke="#D4A5A5" stroke-width="2" stroke-dasharray="4 2" />
+        </svg><span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-semibold text-white" style="background: #D4A5A5;">Popular</span>
+       </div>
+       <div class="p-6">
+        <h3 id="product-1-title" class="font-heading text-xl font-semibold mb-2" style="color: #6B5050;">Cozy Blanket</h3>
+        <p class="text-sm mb-4" style="color: #8B7B7B;">Soft chunky knit throw blanket</p>
+        <div class="flex items-center justify-between"><span class="font-heading text-2xl font-bold" style="color: #D4A5A5;">$89</span> <button class="add-to-cart px-4 py-2 rounded-full text-sm font-semibold text-white transition-all hover:shadow-md hover:scale-105" style="background: linear-gradient(135deg, #D4A5A5, #E8B4B8);"> Add to Cart </button>
+        </div>
+       </div>
+      </div><!-- Product 2 -->
+      <div class="product-card rounded-3xl overflow-hidden shadow-lg" style="background: white;">
+       <div class="relative h-56 flex items-center justify-center" style="background: linear-gradient(135deg, #FFF5F5, #FFE4E6);">
+        <svg viewbox="0 0 100 100" class="w-32 h-32"><ellipse cx="50" cy="70" rx="25" ry="15" fill="#F5D6D8" stroke="#D4A5A5" stroke-width="2" /> <path d="M25 70 Q25 30 50 25 Q75 30 75 70" fill="#FFE4E6" stroke="#D4A5A5" stroke-width="2" /> <circle cx="40" cy="50" r="4" fill="#6B5050" /> <circle cx="60" cy="50" r="4" fill="#6B5050" /> <path d="M45 60 Q50 65 55 60" fill="none" stroke="#D4A5A5" stroke-width="2" stroke-linecap="round" /> <ellipse cx="35" cy="55" rx="5" ry="3" fill="#FFB6C1" opacity="0.5" /> <ellipse cx="65" cy="55" rx="5" ry="3" fill="#FFB6C1" opacity="0.5" />
+        </svg>
+       </div>
+       <div class="p-6">
+        <h3 id="product-2-title" class="font-heading text-xl font-semibold mb-2" style="color: #6B5050;">Amigurumi Bunny</h3>
+        <p class="text-sm mb-4" style="color: #8B7B7B;">Adorable stuffed bunny toy</p>
+        <div class="flex items-center justify-between"><span class="font-heading text-2xl font-bold" style="color: #D4A5A5;">$35</span> <button class="add-to-cart px-4 py-2 rounded-full text-sm font-semibold text-white transition-all hover:shadow-md hover:scale-105" style="background: linear-gradient(135deg, #D4A5A5, #E8B4B8);"> Add to Cart </button>
+        </div>
+       </div>
+      </div><!-- Product 3 -->
+      <div class="product-card rounded-3xl overflow-hidden shadow-lg" style="background: white;">
+       <div class="relative h-56 flex items-center justify-center" style="background: linear-gradient(135deg, #FFF5F5, #FFE4E6);">
+        <svg viewbox="0 0 100 100" class="w-32 h-32"><circle cx="50" cy="35" r="20" fill="none" stroke="#D4A5A5" stroke-width="3" /> <path d="M30 35 Q30 80 50 85 Q70 80 70 35" fill="#F5D6D8" stroke="#D4A5A5" stroke-width="2" /> <path d="M35 50 h30" stroke="#E8B4B8" stroke-width="2" stroke-dasharray="3 3" /> <path d="M35 60 h30" stroke="#E8B4B8" stroke-width="2" stroke-dasharray="3 3" /> <path d="M35 70 h30" stroke="#E8B4B8" stroke-width="2" stroke-dasharray="3 3" />
+        </svg><span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-semibold text-white" style="background: #9B8080;">New</span>
+       </div>
+       <div class="p-6">
+        <h3 id="product-3-title" class="font-heading text-xl font-semibold mb-2" style="color: #6B5050;">Market Bag</h3>
+        <p class="text-sm mb-4" style="color: #8B7B7B;">Eco-friendly shopping tote</p>
+        <div class="flex items-center justify-between"><span class="font-heading text-2xl font-bold" style="color: #D4A5A5;">$42</span> <button class="add-to-cart px-4 py-2 rounded-full text-sm font-semibold text-white transition-all hover:shadow-md hover:scale-105" style="background: linear-gradient(135deg, #D4A5A5, #E8B4B8);"> Add to Cart </button>
+        </div>
+       </div>
+      </div><!-- Product 4 -->
+      <div class="product-card rounded-3xl overflow-hidden shadow-lg" style="background: white;">
+       <div class="relative h-56 flex items-center justify-center" style="background: linear-gradient(135deg, #FFF5F5, #FFE4E6);">
+        <svg viewbox="0 0 100 100" class="w-32 h-32"><rect x="25" y="40" width="50" height="40" rx="3" fill="#F5D6D8" stroke="#D4A5A5" stroke-width="2" /> <rect x="30" y="45" width="40" height="30" rx="2" fill="#FFE4E6" /> <circle cx="50" cy="30" r="15" fill="#E8B4B8" /> <path d="M42 28 Q50 35 58 28" fill="none" stroke="#D4A5A5" stroke-width="2" /> <circle cx="45" cy="25" r="2" fill="#6B5050" /> <circle cx="55" cy="25" r="2" fill="#6B5050" /> <rect x="45" y="55" width="10" height="15" fill="#D4A5A5" rx="2" />
+        </svg>
+       </div>
+       <div class="p-6">
+        <h3 id="product-4-title" class="font-heading text-xl font-semibold mb-2" style="color: #6B5050;">Tissue Box Cover</h3>
+        <p class="text-sm mb-4" style="color: #8B7B7B;">Decorative home accessory</p>
+        <div class="flex items-center justify-between"><span class="font-heading text-2xl font-bold" style="color: #D4A5A5;">$28</span> <button class="add-to-cart px-4 py-2 rounded-full text-sm font-semibold text-white transition-all hover:shadow-md hover:scale-105" style="background: linear-gradient(135deg, #D4A5A5, #E8B4B8);"> Add to Cart </button>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="text-center mt-12"><button class="px-8 py-4 rounded-full font-semibold border-2 transition-all hover:shadow-md" style="border-color: #D4A5A5; color: #D4A5A5; background: white;"> View All Products → </button>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20" style="background: white;">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="grid md:grid-cols-2 gap-16 items-center">
+      <div class="relative">
+       <div class="absolute inset-0 rounded-3xl transform -rotate-3" style="background: #FFE4E6;"></div>
+       <div class="relative rounded-3xl overflow-hidden shadow-xl" style="background: linear-gradient(135deg, #FFF5F5, #FFEFEF);">
+        <div class="p-12">
+         <svg viewbox="0 0 300 250" class="w-full h-auto"><!-- Hands with yarn --> <ellipse cx="150" cy="200" rx="100" ry="30" fill="#F5D6D8" opacity="0.3" /> <path d="M80 150 Q60 120 80 100 Q100 80 120 100" stroke="#D4A5A5" stroke-width="8" fill="none" stroke-linecap="round" /> <path d="M220 150 Q240 120 220 100 Q200 80 180 100" stroke="#D4A5A5" stroke-width="8" fill="none" stroke-linecap="round" /> <!-- Yarn ball in hands --> <circle cx="150" cy="130" r="50" fill="url(#yarnGrad)" /> <ellipse cx="150" cy="130" rx="40" ry="15" fill="none" stroke="#C99999" stroke-width="2" transform="rotate(-30 150 130)" /> <ellipse cx="150" cy="130" rx="35" ry="12" fill="none" stroke="#D4A5A5" stroke-width="2" transform="rotate(40 150 130)" /> <!-- Heart --> <path d="M140 90 Q150 75 160 90 Q170 105 150 120 Q130 105 140 90" fill="#E8B4B8" /> <!-- Decorative stitches --> <g stroke="#E8B4B8" stroke-width="2" stroke-linecap="round">
+           <path d="M50 60 l10 10 l-10 10" />
+           <path d="M250 70 l-10 10 l10 10" />
+           <path d="M100 200 l8 8 l-8 8" />
+           <path d="M200 210 l-8 8 l8 8" />
+          </g>
+         </svg>
+        </div>
+       </div>
+      </div>
+      <div class="space-y-6"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium" style="background: #FFE4E6; color: #9B7B7B;">💝 Our Story</span>
+       <h2 id="about-title" class="font-heading text-4xl md:text-5xl font-bold" style="color: #6B5050;">Crafted with Passion &amp; Care</h2>
+       <p id="about-text" class="text-lg leading-relaxed" style="color: #8B7B7B;">What started as a hobby in my grandmother's living room has blossomed into a passion for creating beautiful, handmade crochet pieces. Each item is crafted with love, using traditional techniques passed down through generations.</p>
+       <div class="grid grid-cols-3 gap-6 pt-6">
+        <div class="text-center">
+         <div class="font-heading text-3xl font-bold" style="color: #D4A5A5;">
+          500+
+         </div>
+         <div class="text-sm" style="color: #8B7B7B;">
+          Happy Customers
+         </div>
+        </div>
+        <div class="text-center">
+         <div class="font-heading text-3xl font-bold" style="color: #D4A5A5;">
+          5 Years
+         </div>
+         <div class="text-sm" style="color: #8B7B7B;">
+          Experience
+         </div>
+        </div>
+        <div class="text-center">
+         <div class="font-heading text-3xl font-bold" style="color: #D4A5A5;">
+          100%
+         </div>
+         <div class="text-sm" style="color: #8B7B7B;">
+          Handmade
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Testimonials -->
+   <section class="py-20 yarn-pattern" style="background: linear-gradient(135deg, #FFFAFA 0%, #FFF5F5 100%);">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background: #FFE4E6; color: #9B7B7B;">💬 Reviews</span>
+      <h2 class="font-heading text-4xl md:text-5xl font-bold" style="color: #6B5050;">What Our Customers Say</h2>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8">
+      <div class="p-8 rounded-3xl shadow-lg" style="background: white;">
+       <div class="flex gap-1 mb-4"><span style="color: #FFD700;">★</span> <span style="color: #FFD700;">★</span> <span style="color: #FFD700;">★</span> <span style="color: #FFD700;">★</span> <span style="color: #FFD700;">★</span>
+       </div>
+       <p class="mb-6 italic" style="color: #8B7B7B;">"The blanket I ordered is absolutely gorgeous! So soft and beautifully made. You can tell it was crafted with love."</p>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center text-xl" style="background: #FFE4E6;">
+         👩
+        </div>
+        <div>
+         <div class="font-semibold" style="color: #6B5050;">
+          Sarah M.
+         </div>
+         <div class="text-sm" style="color: #8B7B7B;">
+          Verified Buyer
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="p-8 rounded-3xl shadow-lg" style="background: white;">
+       <div class="flex gap-1 mb-4"><span style="color: #FFD700;">★</span> <span style="color: #FFD700;">★</span> <span style="color: #FFD700;">★</span> <span style="color: #FFD700;">★</span> <span style="color: #FFD700;">★</span>
+       </div>
+       <p class="mb-6 italic" style="color: #8B7B7B;">"My daughter loves her amigurumi bunny! The attention to detail is amazing. Will definitely order more!"</p>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center text-xl" style="background: #FFE4E6;">
+         👨
+        </div>
+        <div>
+         <div class="font-semibold" style="color: #6B5050;">
+          James K.
+         </div>
+         <div class="text-sm" style="color: #8B7B7B;">
+          Verified Buyer
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="p-8 rounded-3xl shadow-lg" style="background: white;">
+       <div class="flex gap-1 mb-4"><span style="color: #FFD700;">★</span> <span style="color: #FFD700;">★</span> <span style="color: #FFD700;">★</span> <span style="color: #FFD700;">★</span> <span style="color: #FFD700;">★</span>
+       </div>
+       <p class="mb-6 italic" style="color: #8B7B7B;">"Fast shipping and beautiful packaging. The market bag is perfect for my grocery runs. Highly recommend!"</p>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center text-xl" style="background: #FFE4E6;">
+         👩
+        </div>
+        <div>
+         <div class="font-semibold" style="color: #6B5050;">
+          Emily R.
+         </div>
+         <div class="text-sm" style="color: #8B7B7B;">
+          Verified Buyer
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Newsletter -->
+   <section class="py-20" style="background: linear-gradient(135deg, #D4A5A5, #E8B4B8);">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+     <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mb-4">Join Our Cozy Community</h2>
+     <p class="text-lg mb-8" style="color: rgba(255,255,255,0.9);">Subscribe for exclusive patterns, discounts, and crochet inspiration!</p>
+     <form id="newsletter-form" class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto"><input type="email" placeholder="Enter your email" required class="flex-1 px-6 py-4 rounded-full text-gray-700 focus:outline-none focus:ring-4" style="background: white; --tw-ring-color: rgba(255,255,255,0.3);"> <button type="submit" class="px-8 py-4 rounded-full font-semibold transition-all hover:shadow-lg hover:scale-105" style="background: #6B5050; color: white;"> Subscribe ✨ </button>
+     </form>
+     <p class="text-sm mt-4" style="color: rgba(255,255,255,0.7);">No spam, just yarn and love! 🧶</p>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20" style="background: white;">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background: #FFE4E6; color: #9B7B7B;">📬 Get in Touch</span>
+      <h2 class="font-heading text-4xl md:text-5xl font-bold" style="color: #6B5050;">We'd Love to Hear From You</h2>
+     </div>
+     <div class="grid md:grid-cols-2 gap-12">
+      <div class="space-y-8">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: #FFE4E6;">
+         <svg class="w-6 h-6" fill="none" stroke="#D4A5A5" stroke-width="2" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="font-heading text-xl font-semibold mb-1" style="color: #6B5050;">Email Us</h3>
+         <p style="color: #8B7B7B;">hello@cozystitches.com</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: #FFE4E6;">
+         <svg class="w-6 h-6" fill="none" stroke="#D4A5A5" stroke-width="2" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="font-heading text-xl font-semibold mb-1" style="color: #6B5050;">Visit Us</h3>
+         <p style="color: #8B7B7B;">123 Yarn Street, Craft City</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: #FFE4E6;">
+         <svg class="w-6 h-6" fill="none" stroke="#D4A5A5" stroke-width="2" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="font-heading text-xl font-semibold mb-1" style="color: #6B5050;">Hours</h3>
+         <p style="color: #8B7B7B;">Mon-Fri: 9am - 6pm</p>
+        </div>
+       </div>
+      </div>
+      <form id="contact-form" class="space-y-6">
+       <div><label for="name" class="block text-sm font-medium mb-2" style="color: #6B5050;">Your Name</label> <input type="text" id="name" required class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none transition-colors" style="border-color: #F5D6D8; background: #FFFAFA;" placeholder="Enter your name">
+       </div>
+       <div><label for="email" class="block text-sm font-medium mb-2" style="color: #6B5050;">Email Address</label> <input type="email" id="email" required class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none transition-colors" style="border-color: #F5D6D8; background: #FFFAFA;" placeholder="Enter your email">
+       </div>
+       <div><label for="message" class="block text-sm font-medium mb-2" style="color: #6B5050;">Message</label> <textarea id="message" rows="4" required class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none transition-colors resize-none" style="border-color: #F5D6D8; background: #FFFAFA;" placeholder="How can we help you?"></textarea>
+       </div><button type="submit" class="w-full px-8 py-4 rounded-full font-semibold text-white transition-all hover:shadow-lg hover:scale-105" style="background: linear-gradient(135deg, #D4A5A5, #E8B4B8);"> Send Message 💌 </button>
+      </form>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-12 border-t" style="background: #FFFAFA; border-color: #F5D6D8;">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div>
+       <div class="flex items-center gap-3 mb-4">
+        <svg class="w-8 h-8" viewbox="0 0 50 50" fill="none"><circle cx="25" cy="25" r="20" stroke="#D4A5A5" stroke-width="3" fill="#FFF5F5" /> <circle cx="25" cy="25" r="5" fill="#D4A5A5" />
+        </svg><span id="footer-shop-name" class="font-heading text-xl font-semibold" style="color: #8B6B6B;">Cozy Stitches</span>
+       </div>
+       <p class="text-sm" style="color: #8B7B7B;">Handmade crochet creations crafted with love and care.</p>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4" style="color: #6B5050;">Shop</h4>
+       <ul class="space-y-2 text-sm" style="color: #8B7B7B;">
+        <li><a href="#" class="hover:opacity-70 transition-opacity">All Products</a></li>
+        <li><a href="#" class="hover:opacity-70 transition-opacity">Blankets</a></li>
+        <li><a href="#" class="hover:opacity-70 transition-opacity">Amigurumi</a></li>
+        <li><a href="#" class="hover:opacity-70 transition-opacity">Accessories</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4" style="color: #6B5050;">Support</h4>
+       <ul class="space-y-2 text-sm" style="color: #8B7B7B;">
+        <li><a href="#" class="hover:opacity-70 transition-opacity">FAQ</a></li>
+        <li><a href="#" class="hover:opacity-70 transition-opacity">Shipping Info</a></li>
+        <li><a href="#" class="hover:opacity-70 transition-opacity">Returns</a></li>
+        <li><a href="#" class="hover:opacity-70 transition-opacity">Care Guide</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4" style="color: #6B5050;">Follow Us</h4>
+       <div class="flex gap-4"><a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-transform hover:scale-110" style="background: #FFE4E6;">
+         <svg class="w-5 h-5" fill="#D4A5A5" viewbox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+         </svg></a> <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-transform hover:scale-110" style="background: #FFE4E6;">
+         <svg class="w-5 h-5" fill="#D4A5A5" viewbox="0 0 24 24">
+          <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z" />
+         </svg></a> <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-transform hover:scale-110" style="background: #FFE4E6;">
+         <svg class="w-5 h-5" fill="#D4A5A5" viewbox="0 0 24 24">
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
+         </svg></a>
+       </div>
+      </div>
+     </div>
+     <div class="pt-8 border-t text-center text-sm" style="border-color: #F5D6D8; color: #8B7B7B;">
+      <p>© 2024 Cozy Stitches. All rights reserved. Made with 🧶 and ❤️</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      shop_name: 'Cozy Stitches',
+      tagline: '✨ Handmade with Love',
+      hero_title: 'Beautiful Crochet Creations for Your Home',
+      hero_subtitle: 'Discover unique, handcrafted crochet pieces made with premium yarns and endless love. Each stitch tells a story.',
+      product_1_name: 'Cozy Blanket',
+      product_2_name: 'Amigurumi Bunny',
+      product_3_name: 'Market Bag',
+      product_4_name: 'Tissue Box Cover',
+      about_title: 'Crafted with Passion & Care',
+      about_text: 'What started as a hobby in my grandmother\'s living room has blossomed into a passion for creating beautiful, handmade crochet pieces. Each item is crafted with love, using traditional techniques passed down through generations.',
+      background_color: '#FFFAFA',
+      surface_color: '#FFFFFF',
+      text_color: '#6B5050',
+      primary_action_color: '#D4A5A5',
+      secondary_action_color: '#8B7B7B'
+    };
+
+    let config = { ...defaultConfig };
+    let cartCount = 0;
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          updateUI();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.background_color || defaultConfig.background_color,
+              set: (value) => window.elementSdk.setConfig({ background_color: value })
+            },
+            {
+              get: () => cfg.surface_color || defaultConfig.surface_color,
+              set: (value) => window.elementSdk.setConfig({ surface_color: value })
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (value) => window.elementSdk.setConfig({ text_color: value })
+            },
+            {
+              get: () => cfg.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => window.elementSdk.setConfig({ primary_action_color: value })
+            },
+            {
+              get: () => cfg.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => window.elementSdk.setConfig({ secondary_action_color: value })
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['shop_name', cfg.shop_name || defaultConfig.shop_name],
+          ['tagline', cfg.tagline || defaultConfig.tagline],
+          ['hero_title', cfg.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', cfg.hero_subtitle || defaultConfig.hero_subtitle],
+          ['product_1_name', cfg.product_1_name || defaultConfig.product_1_name],
+          ['product_2_name', cfg.product_2_name || defaultConfig.product_2_name],
+          ['product_3_name', cfg.product_3_name || defaultConfig.product_3_name],
+          ['product_4_name', cfg.product_4_name || defaultConfig.product_4_name],
+          ['about_title', cfg.about_title || defaultConfig.about_title],
+          ['about_text', cfg.about_text || defaultConfig.about_text]
+        ])
+      });
+    }
+
+    function updateUI() {
+      // Update text content
+      document.getElementById('nav-shop-name').textContent = config.shop_name || defaultConfig.shop_name;
+      document.getElementById('footer-shop-name').textContent = config.shop_name || defaultConfig.shop_name;
+      document.getElementById('hero-tagline').textContent = config.tagline || defaultConfig.tagline;
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('product-1-title').textContent = config.product_1_name || defaultConfig.product_1_name;
+      document.getElementById('product-2-title').textContent = config.product_2_name || defaultConfig.product_2_name;
+      document.getElementById('product-3-title').textContent = config.product_3_name || defaultConfig.product_3_name;
+      document.getElementById('product-4-title').textContent = config.product_4_name || defaultConfig.product_4_name;
+      document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+      document.getElementById('about-text').textContent = config.about_text || defaultConfig.about_text;
+    }
+
+    // Add to cart functionality
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+      button.addEventListener('click', function() {
+        cartCount++;
+        document.querySelector('#cart-btn span').textContent = cartCount;
+        
+        // Visual feedback
+        this.textContent = 'Added! ✓';
+        this.style.background = '#6B5050';
+        
+        setTimeout(() => {
+          this.textContent = 'Add to Cart';
+          this.style.background = 'linear-gradient(135deg, #D4A5A5, #E8B4B8)';
+        }, 1500);
+      });
+    });
+
+    // Form submissions
+    document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button');
+      btn.textContent = 'Subscribed! 🎉';
+      this.querySelector('input').value = '';
+      setTimeout(() => {
+        btn.textContent = 'Subscribe ✨';
+      }, 2000);
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button');
+      btn.textContent = 'Message Sent! 💌';
+      this.reset();
+      setTimeout(() => {
+        btn.textContent = 'Send Message 💌';
+      }, 2000);
+    });
+
+    // Initial UI update
+    updateUI();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c4f8f8c43d4b62a',t:'MTc2OTU5MzU2Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
